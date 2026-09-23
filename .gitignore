@@ -1,0 +1,33 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / SvelteKit
+node_modules/
+.svelte-kit/
+build/
+
+# Secrets and local config, never commit these
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.Production.json
+appsettings.*.local.json
+secrets.json
+
+# Keys and certificates
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Test and tooling output
+TestResults/
+*.log
+.claude/
+
+PLAN.md
+*.pdf

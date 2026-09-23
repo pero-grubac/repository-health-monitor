@@ -1,0 +1,19 @@
+# Local PostgreSQL only. The API and the web app run on the host (dotnet run / npm run dev).
+# The project name is pinned. Docker names the container and the data volume after it, and by default takes it from the folder
+# this file is in, so moving or renaming that folder would silently start a new, empty database.
+name: repositoryhealthmonitor
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: repohealth
+      POSTGRES_USER: repohealth
+      POSTGRES_PASSWORD: dev123
+    # Host port 15432, not 5432: Windows (Hyper-V/WSL) can reserve the 5391-5790 range.
+    # Bound to this machine only (127.0.0.1). Without that, Docker publishes the port on every network the machine is on, and the
+    # database password below is a well-known development one.
+    ports: ['127.0.0.1:15432:5432']
+    volumes: ['pgdata:/var/lib/postgresql/data']
+
+volumes:
+  pgdata:

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RepoHealthMonitor.Api.Tests/RepoHealthMonitor.Api.Tests.csproj" />
+  <Project Path="RepoHealthMonitor.Api/RepoHealthMonitor.Api.csproj" />
+</Solution>
