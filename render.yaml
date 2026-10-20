@@ -8,9 +8,10 @@ services:
     # Cannot be changed later. Create the Neon database in the same place (AWS eu-central-1, Frankfurt).
     region: frankfurt
     # Only changes under the API folder trigger a new deploy, not web app changes.
+    # With rootDir set, the two paths below are relative to it, not to the repository root.
     rootDir: RepoHealthMonitor.Server
-    dockerfilePath: ./RepoHealthMonitor.Server/Dockerfile
-    dockerContext: ./RepoHealthMonitor.Server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /health
     envVars:
       # The port the image listens on (ASPNETCORE_HTTP_PORTS in the Dockerfile).
