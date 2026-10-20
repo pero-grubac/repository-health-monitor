@@ -1,0 +1,40 @@
+# Render Blueprint for the API (Dashboard -> New -> Blueprint, pick this repository).
+# Values marked sync: false are asked for once, when the Blueprint is first created, and never stored in the repository.
+services:
+  - type: web
+    name: repohealth-api
+    runtime: docker
+    plan: free
+    # Cannot be changed later. Create the Neon database in the same place (AWS eu-central-1, Frankfurt).
+    region: frankfurt
+    # Only changes under the API folder trigger a new deploy, not web app changes.
+    rootDir: RepoHealthMonitor.Server
+    dockerfilePath: ./RepoHealthMonitor.Server/Dockerfile
+    dockerContext: ./RepoHealthMonitor.Server
+    healthCheckPath: /health
+    envVars:
+      # The port the image listens on (ASPNETCORE_HTTP_PORTS in the Dockerfile).
+      - key: PORT
+        value: "8080"
+      - key: Database__MigrateOnStartup
+        value: "true"
+      # Browser -> Vercel -> Render's proxy -> API. See "Proxy:ForwardLimit" in RepoHealthMonitor.Server/README.md.
+      - key: Proxy__ForwardLimit
+        value: "2"
+      # A random 256-bit value, made by Render. Changing it later signs everyone out.
+      - key: Auth__Jwt__Secret
+        generateValue: true
+      # This service's host name, e.g. repohealth-api.onrender.com.
+      - key: AllowedHosts
+        sync: false
+      # Neon's direct (not "-pooler") connection string, in the Npgsql format:
+      # Host=...;Database=...;Username=...;Password=...;SSL Mode=Require
+      - key: ConnectionStrings__Default
+        sync: false
+      # Read-only, public repositories only, with an expiry date.
+      - key: GitHub__Token
+        sync: false
+      - key: Auth__GitHub__ClientId
+        sync: false
+      - key: Auth__GitHub__ClientSecret
+        sync: false

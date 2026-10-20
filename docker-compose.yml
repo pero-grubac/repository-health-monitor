@@ -12,6 +12,8 @@ services:
     # Host port 15432, not 5432: Windows (Hyper-V/WSL) can reserve the 5391-5790 range.
     # Bound to this machine only (127.0.0.1). Without that, Docker publishes the port on every network the machine is on, and the
     # database password below is a well-known development one.
+    # Connect to 127.0.0.1, not "localhost": localhost tries IPv6 (::1) first, which nothing listens on, and Windows waits about
+    # two seconds on that refused attempt before trying IPv4, for every new connection.
     ports: ['127.0.0.1:15432:5432']
     volumes: ['pgdata:/var/lib/postgresql/data']
 

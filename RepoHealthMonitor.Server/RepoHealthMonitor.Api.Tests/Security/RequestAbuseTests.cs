@@ -17,9 +17,17 @@ public class RequestAbuseTests : AdminApiTestBase
     private static readonly string[] StackTraceMarkers =
         ["   at ", "System.", "Microsoft.", "Npgsql", "EntityFramework", "RepoHealthMonitor.Api.", "Exception", "StackTrace", ".cs:line"];
 
-    private sealed class NoLengthContent(byte[] bytes, string contentType = "application/json") : HttpContent
+    private sealed class NoLengthContent : HttpContent
     {
-        protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context) => stream.WriteAsync(bytes).AsTask();
+        private readonly byte[] _bytes;
+
+        public NoLengthContent(byte[] bytes, string contentType = "application/json")
+        {
+            _bytes = bytes;
+            Headers.ContentType = new MediaTypeHeaderValue(contentType);
+        }
+
+        protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context) => stream.WriteAsync(_bytes).AsTask();
         protected override bool TryComputeLength(out long length)
         {
             length = 0;

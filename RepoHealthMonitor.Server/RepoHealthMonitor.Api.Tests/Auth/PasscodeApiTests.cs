@@ -334,7 +334,7 @@ public class PasscodeApiTests : IDisposable
         {
             Assert.Equal(HttpStatusCode.Unauthorized, r.StatusCode);
             Assert.Equal("application/problem+json", r.Content.Headers.ContentType?.MediaType);
-            Assert.Empty(r.Headers.Where(h => h.Key == "Set-Cookie"));
+            Assert.DoesNotContain(r.Headers, h => h.Key == "Set-Cookie");
         });
         var reference = await BodyWithoutTraceId(wrong);
         Assert.Equal(reference, await BodyWithoutTraceId(expiredResponse));

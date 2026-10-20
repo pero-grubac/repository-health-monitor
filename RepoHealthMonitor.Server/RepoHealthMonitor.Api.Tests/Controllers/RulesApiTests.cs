@@ -66,7 +66,7 @@ public class RulesApiTests : AdminApiTestBase
         Assert.Equal(200, rules.GetProperty("minReadmeLength").GetInt32());
         Assert.Equal(180, rules.GetProperty("inactiveAfterDays").GetInt32());
         Assert.Equal(["description", "installation", "usage"], rules.GetProperty("requiredReadmeSections").EnumerateArray().Select(s => s.GetString()));
-        Assert.Equal(0, rules.GetProperty("checks").EnumerateObject().Count());
+        Assert.Empty(rules.GetProperty("checks").EnumerateObject());
         Assert.Equal(["description", "installation", "usage", "license"], json.GetProperty("availableSections").EnumerateArray().Select(s => s.GetString()));
         Assert.Equal(0, json.GetProperty("overrides").GetArrayLength());
     }

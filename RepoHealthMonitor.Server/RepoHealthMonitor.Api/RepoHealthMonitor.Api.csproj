@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The production image has no ICU (chiseled), so run the same way everywhere, tests included. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
     <UserSecretsId>bda54a26-c29f-4f78-8322-41089b69022b</UserSecretsId>
   </PropertyGroup>
 

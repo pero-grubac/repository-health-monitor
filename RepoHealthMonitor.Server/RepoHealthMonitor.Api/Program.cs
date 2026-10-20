@@ -3,6 +3,8 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Npgsql;
+using RepoHealthMonitor.Api;
 using RepoHealthMonitor.Api.Auth;
 using RepoHealthMonitor.Api.Checkers;
 using RepoHealthMonitor.Api.Data;
@@ -12,6 +14,9 @@ using RepoHealthMonitor.Api.Services;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+if (builder.Environment.IsProduction())
+    ProductionSettings.EnsureValid(builder.Configuration);
 
 // The web server itself: no "Server: Kestrel" banner, and hard limits on headers and body size (the request body limit is
 // enforced per route by RequestSizeLimitMiddleware; this is the backstop for everything else).
@@ -31,8 +36,13 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
     // A body the framework cannot read must not be answered with the framework's own wording (internal type names, positions).
     .ConfigureApiBehaviorOptions(o => o.InvalidModelStateResponseFactory = PublicErrors.InvalidModelState);
-builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+// Npgsql tries Kerberos (GSS) encryption first. The production image has no Kerberos library, so that attempt logs an error on
+// every start before falling back. Neither Neon nor the local database uses Kerberos, so never try it.
+var connection = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("Default"))
+{
+    GssEncryptionMode = GssEncryptionMode.Disable,
+};
+builder.Services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(connection.ConnectionString));
 
 // Errors, including 401 and 403, become application/problem+json instead of HTML or empty bodies.
 builder.Services.AddProblemDetails();
@@ -151,12 +161,27 @@ if (!app.Services.GetRequiredService<IOptions<AuthOptions>>().Value.GitHub.IsCon
     app.Logger.LogWarning(
         "GitHub sign-in is not configured (Auth:GitHub:ClientId, ClientSecret, AllowedUserId), so nobody can sign in as admin");
 
+// A deployed API has no one to run `dotnet ef database update`, so it brings its own database up to date. This runs before the
+// host starts, so the schedulers never see an old schema, and a failed migration stops the start (the host keeps the old version).
+if (app.Configuration.GetValue("Database:MigrateOnStartup", false))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var pending = (await db.Database.GetPendingMigrationsAsync()).ToList();
+    if (pending.Count > 0)
+    {
+        app.Logger.LogInformation("Applying {Count} database migration(s): {Migrations}", pending.Count, string.Join(", ", pending));
+        await db.Database.MigrateAsync();
+    }
+}
+
 app.UseForwardedHeaders();
 app.UseMiddleware<SecurityHeadersMiddleware>();
 app.UseMiddleware<RequestSizeLimitMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseSerilogRequestLogging();
+app.UseMiddleware<ClientDisconnectMiddleware>();
 app.UseMiddleware<CsrfMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();

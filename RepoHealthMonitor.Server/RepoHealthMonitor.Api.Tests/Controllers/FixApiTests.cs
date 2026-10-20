@@ -566,9 +566,8 @@ public class FixApiTests : AdminApiTestBase
         Assert.Empty(Writer.Opened);
     }
 
-    [Theory]
-    [InlineData("[]")] // no files at all
-    public async Task An_empty_file_list_is_refused(string files)
+    [Fact]
+    public async Task An_empty_file_list_is_refused()
     {
         var issue = await Problem("gitignore", "gitignore.missing", NoReadme("package.json"), language: "TypeScript");
 

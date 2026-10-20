@@ -72,7 +72,8 @@ public static class AuthExtensions
         }
 
         var sessions = context.HttpContext.RequestServices.GetRequiredService<AdminSessions>();
-        var current = await sessions.CurrentVersionAsync(context.HttpContext.RequestAborted);
+        // Not tied to the request: the bearer handler logs a cancelled check as an error, and the query takes a millisecond.
+        var current = await sessions.CurrentVersionAsync(CancellationToken.None);
         var issuedUnder = int.TryParse(principal.FindFirstValue(SessionClaims.SessionVersion), out var version) ? version : 0;
 
         if (issuedUnder != current)
@@ -143,7 +144,7 @@ public static class AuthExtensions
                 var active = int.TryParse(claim, out var passcodeId) &&
                              await db.Passcodes.AnyAsync(
                                  p => p.Id == passcodeId && p.RevokedAt == null && p.ExpiresAt > now,
-                                 context.HttpContext.RequestAborted);
+                                 CancellationToken.None); // not tied to the request, see ValidateAdminSessionAsync
 
                 if (!active)
                     context.Fail("The passcode is no longer valid");
