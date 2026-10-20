@@ -3,7 +3,6 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using Npgsql;
 using RepoHealthMonitor.Api;
 using RepoHealthMonitor.Api.Auth;
 using RepoHealthMonitor.Api.Checkers;
@@ -36,12 +35,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()))
     // A body the framework cannot read must not be answered with the framework's own wording (internal type names, positions).
     .ConfigureApiBehaviorOptions(o => o.InvalidModelStateResponseFactory = PublicErrors.InvalidModelState);
-// Npgsql tries Kerberos (GSS) encryption first. The production image has no Kerberos library, so that attempt logs an error on
-// every start before falling back. Neither Neon nor the local database uses Kerberos, so never try it.
-var connection = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnectionString("Default"))
-{
-    GssEncryptionMode = GssEncryptionMode.Disable,
-};
+var connection = PostgresConnection.Parse(builder.Configuration.GetConnectionString("Default"));
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseNpgsql(connection.ConnectionString));
 
 // Errors, including 401 and 403, become application/problem+json instead of HTML or empty bodies.
