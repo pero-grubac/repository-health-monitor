@@ -2,9 +2,9 @@
 	import { Activity, ChartLine, CircleAlert, Eye, FileText, FolderGit2, History, KeyRound, LayoutDashboard, LogOut, SlidersHorizontal } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { logout } from '$lib/api/auth';
-	import { ApiError } from '$lib/api/client';
-	import { queryClient } from '$lib/query';
+	import { logout } from '#lib/api/auth.ts';
+	import { ApiError } from '#lib/api/client.ts';
+	import { queryClient } from '#lib/query.ts';
 
 	let { data, children } = $props();
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { LoaderCircle, Play } from 'lucide-svelte';
-	import { getScan, getScans, startScan } from '$lib/api/admin';
-	import { queryClient } from '$lib/query';
-	import { ScanRunner } from '$lib/scan.svelte';
+	import { getScan, getScans, startScan } from '#lib/api/admin.ts';
+	import { queryClient } from '#lib/query.ts';
+	import { ScanRunner } from '#lib/scan.svelte.ts';
 
 	// Starting, following and refreshing after a scan. When it ends, everything admin-side is refetched.
 	const runner = new ScanRunner(

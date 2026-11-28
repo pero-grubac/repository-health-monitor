@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Search } from 'lucide-svelte';
-	import { getAdminRepos } from '$lib/api/admin';
+	import { getAdminRepos } from '#lib/api/admin.ts';
 	import {
 		SORT_LABELS,
 		VISIBILITY_META,
@@ -10,16 +10,16 @@
 		sortAdminRepos,
 		type SortKey,
 		type VisibilityFilter
-	} from '$lib/adminRepos';
-	import { formatRelative, languageColor } from '$lib/format';
-	import { countByStatus, type StatusFilter } from '$lib/repos';
-	import ChangeIndicator from '$lib/components/ChangeIndicator.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import VisibilityBadge from '$lib/components/VisibilityBadge.svelte';
+	} from '#lib/adminRepos.ts';
+	import { formatRelative, languageColor } from '#lib/format.ts';
+	import { countByStatus, type StatusFilter } from '#lib/repos.ts';
+	import ChangeIndicator from '#lib/components/ChangeIndicator.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatusBadge from '#lib/components/StatusBadge.svelte';
+	import VisibilityBadge from '#lib/components/VisibilityBadge.svelte';
 
 	const query = createQuery(() => ({
 		queryKey: ['admin', 'repos'],

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
 	import { ChevronLeft, ChevronRight, Eye, EyeOff, ExternalLink, GitPullRequestDraft, LoaderCircle, Wrench } from 'lucide-svelte';
-	import { createGitHubIssue, getAdminRepos, getChecks, getGitHubIssueDraft, getIssues, setIssueIgnored } from '$lib/api/admin';
-	import type { AdminIssue, IssueState, Severity } from '$lib/api/types';
-	import { asSentence, formatRelative, safeExternalUrl } from '$lib/format';
+	import { createGitHubIssue, getAdminRepos, getChecks, getGitHubIssueDraft, getIssues, setIssueIgnored } from '#lib/api/admin.ts';
+	import type { AdminIssue, IssueState, Severity } from '#lib/api/types.ts';
+	import { asSentence, formatRelative, safeExternalUrl } from '#lib/format.ts';
 	import {
 		DEFAULT_FILTERS,
 		MAX_ISSUE_BODY,
@@ -14,14 +14,14 @@
 		pageInfo,
 		type IssueFilters,
 		type IssueText
-	} from '$lib/issues';
-	import { queryClient } from '$lib/query';
-	import { SEVERITY_META } from '$lib/status';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import FixPanel from '$lib/components/FixPanel.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
+	} from '#lib/issues.ts';
+	import { queryClient } from '#lib/query.ts';
+	import { SEVERITY_META } from '#lib/status.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import FixPanel from '#lib/components/FixPanel.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
 
 	let filters = $state<IssueFilters>({ ...DEFAULT_FILTERS });
 

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { ArrowLeft, Info, KeyRound, TriangleAlert } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
-	import { ApiError } from '$lib/api/client';
-	import { redeemPasscode } from '$lib/api/friend';
-	import { queryClient } from '$lib/query';
+	import { ApiError } from '#lib/api/client.ts';
+	import { redeemPasscode } from '#lib/api/friend.ts';
+	import { queryClient } from '#lib/query.ts';
 
 	let { data } = $props();
 

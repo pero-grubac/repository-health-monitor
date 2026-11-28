@@ -1,5 +1,5 @@
-import { ApiError } from '$lib/api/client';
-import type { ScanRun, StartedScan } from '$lib/api/types';
+import { ApiError } from '#lib/api/client.ts';
+import type { ScanRun, StartedScan } from '#lib/api/types.ts';
 
 /** What the runner needs from the API. Injected so it can be tested without a server. */
 export interface ScanApi {

@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { getSession } from '$lib/api/auth';
+import { getSession } from '#lib/api/auth.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch, url }) => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Report } from '$lib/api/types';
+import type { Report } from '#lib/api/types.ts';
 import { averageHint, changeTone, periodTitle, periodWord, reportCsvUrl, reportQuery, reportVisibility } from './reports';
 
 const week = (start: string, end: string): Report['period'] => ({ kind: 'Week', start, end, isComplete: true });

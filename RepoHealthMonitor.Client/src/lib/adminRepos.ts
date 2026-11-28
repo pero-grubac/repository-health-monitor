@@ -1,5 +1,5 @@
-import type { AdminRepo, Audience, VisibilityChange } from '$lib/api/types';
-import type { StatusFilter } from '$lib/repos';
+import type { AdminRepo, Audience, VisibilityChange } from '#lib/api/types.ts';
+import type { StatusFilter } from '#lib/repos.ts';
 
 export type Visibility = 'public' | 'friends' | 'hidden' | 'private' | 'untracked';
 export type VisibilityFilter = 'All' | Visibility;

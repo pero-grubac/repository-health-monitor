@@ -2,8 +2,8 @@
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Lock, Search } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { getAdminRepos, setVisibility, setVisibilityBulk } from '$lib/api/admin';
-	import type { AdminReposResponse, VisibilityChange } from '$lib/api/types';
+	import { getAdminRepos, setVisibility, setVisibilityBulk } from '#lib/api/admin.ts';
+	import type { AdminReposResponse, VisibilityChange } from '#lib/api/types.ts';
 	import {
 		VISIBILITY_META,
 		applyVisibility,
@@ -14,15 +14,15 @@
 		sharesWithOthers,
 		sortAdminRepos,
 		type VisibilityFilter
-	} from '$lib/adminRepos';
-	import { asSentence } from '$lib/format';
-	import { queryClient } from '$lib/query';
-	import AudiencePicker from '$lib/components/AudiencePicker.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import Toggle from '$lib/components/Toggle.svelte';
+	} from '#lib/adminRepos.ts';
+	import { asSentence } from '#lib/format.ts';
+	import { queryClient } from '#lib/query.ts';
+	import AudiencePicker from '#lib/components/AudiencePicker.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import Toggle from '#lib/components/Toggle.svelte';
 
 	const KEY = ['admin', 'repos'];
 

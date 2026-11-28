@@ -7,8 +7,8 @@
 	import '@fontsource/dm-sans/latin-500.css';
 	import '@fontsource/dm-sans/latin-700.css';
 	import { QueryClientProvider } from '@tanstack/svelte-query';
-	import favicon from '$lib/assets/favicon.svg';
-	import { queryClient } from '$lib/query';
+	import favicon from '#lib/assets/favicon.svg';
+	import { queryClient } from '#lib/query.ts';
 
 	let { children } = $props();
 </script>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CheckInfo, RuleSet } from '$lib/api/types';
+import type { CheckInfo, RuleSet } from '#lib/api/types.ts';
 import { hasErrors, isDirty, toDraft, toRuleSet, validateDraft, weightShares, type RuleDraft } from './rulesForm';
 
 const checks: CheckInfo[] = [

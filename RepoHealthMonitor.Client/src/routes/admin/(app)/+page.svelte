@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
-	import { getAdminRepos, getAnalytics, getScans } from '$lib/api/admin';
-	import type { ScorePoint } from '$lib/api/types';
-	import { needingAttention } from '$lib/adminRepos';
-	import { formatRelative } from '$lib/format';
-	import { SCAN_STATUS_META } from '$lib/status';
-	import ChangeIndicator from '$lib/components/ChangeIndicator.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import RunScanControl from '$lib/components/RunScanControl.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
+	import { getAdminRepos, getAnalytics, getScans } from '#lib/api/admin.ts';
+	import type { ScorePoint } from '#lib/api/types.ts';
+	import { needingAttention } from '#lib/adminRepos.ts';
+	import { formatRelative } from '#lib/format.ts';
+	import { SCAN_STATUS_META } from '#lib/status.ts';
+	import ChangeIndicator from '#lib/components/ChangeIndicator.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import RunScanControl from '#lib/components/RunScanControl.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
 
 	const STALE = 30_000;
 

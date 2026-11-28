@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
 	import { ChevronLeft, ChevronRight, Download } from 'lucide-svelte';
-	import { getReport } from '$lib/api/admin';
-	import type { ReportKind, ReportMover } from '$lib/api/types';
-	import { VISIBILITY_META } from '$lib/adminRepos';
-	import { KINDS, averageHint, changeTone, periodTitle, periodWord, reportCsvUrl, reportVisibility } from '$lib/reports';
-	import { STATUS_META } from '$lib/status';
-	import ChangeIndicator from '$lib/components/ChangeIndicator.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
+	import { getReport } from '#lib/api/admin.ts';
+	import type { ReportKind, ReportMover } from '#lib/api/types.ts';
+	import { VISIBILITY_META } from '#lib/adminRepos.ts';
+	import { KINDS, averageHint, changeTone, periodTitle, periodWord, reportCsvUrl, reportVisibility } from '#lib/reports.ts';
+	import { STATUS_META } from '#lib/status.ts';
+	import ChangeIndicator from '#lib/components/ChangeIndicator.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
 
 	let kind = $state<ReportKind>('Week');
 	/** A day inside the period shown; null is the current one. */

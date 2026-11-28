@@ -1,4 +1,4 @@
-import type { Check, Severity } from '$lib/api/types';
+import type { Check, Severity } from '#lib/api/types.ts';
 
 export type CheckState = 'pass' | 'partial' | 'fail';
 

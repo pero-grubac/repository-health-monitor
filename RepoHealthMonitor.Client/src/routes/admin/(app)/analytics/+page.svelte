@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { createQuery, keepPreviousData } from '@tanstack/svelte-query';
-	import { getAnalytics } from '$lib/api/admin';
-	import type { ScorePoint } from '$lib/api/types';
-	import { DEFAULT_PERIOD_DAYS, PERIODS, barPercent } from '$lib/analytics';
-	import { STATUS_META } from '$lib/status';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
-	import StatusDonut from '$lib/components/StatusDonut.svelte';
+	import { getAnalytics } from '#lib/api/admin.ts';
+	import type { ScorePoint } from '#lib/api/types.ts';
+	import { DEFAULT_PERIOD_DAYS, PERIODS, barPercent } from '#lib/analytics.ts';
+	import { STATUS_META } from '#lib/status.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
+	import StatusDonut from '#lib/components/StatusDonut.svelte';
 
 	let days = $state(DEFAULT_PERIOD_DAYS);
 

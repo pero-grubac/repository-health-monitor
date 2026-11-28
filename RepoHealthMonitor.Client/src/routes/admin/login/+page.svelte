@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Activity, ArrowLeft, TriangleAlert } from 'lucide-svelte';
-	import { GITHUB_LOGIN_URL } from '$lib/api/auth';
-	import { loginErrorMessage } from '$lib/loginErrors';
+	import { GITHUB_LOGIN_URL } from '#lib/api/auth.ts';
+	import { loginErrorMessage } from '#lib/loginErrors.ts';
 
 	let { data } = $props();
 

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { ChevronDown } from 'lucide-svelte';
-	import { getScan } from '$lib/api/admin';
-	import type { ScanRun } from '$lib/api/types';
-	import { formatDateTime, formatRelative } from '$lib/format';
-	import { sortResults, summarizeResults } from '$lib/scans';
-	import { SCAN_STATUS_META } from '$lib/status';
+	import { getScan } from '#lib/api/admin.ts';
+	import type { ScanRun } from '#lib/api/types.ts';
+	import { formatDateTime, formatRelative } from '#lib/format.ts';
+	import { sortResults, summarizeResults } from '#lib/scans.ts';
+	import { SCAN_STATUS_META } from '#lib/status.ts';
 	import ChangeIndicator from './ChangeIndicator.svelte';
 	import ErrorState from './ErrorState.svelte';
 	import Skeleton from './Skeleton.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { HealthStatus, ScorePoint } from '$lib/api/types';
-	import { formatDate } from '$lib/format';
-	import { STATUS_META } from '$lib/status';
+	import type { HealthStatus, ScorePoint } from '#lib/api/types.ts';
+	import { formatDate } from '#lib/format.ts';
+	import { STATUS_META } from '#lib/status.ts';
 
 	interface Props {
 		points: ScorePoint[];

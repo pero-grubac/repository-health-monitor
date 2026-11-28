@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Analytics } from '$lib/api/types';
-	import { donutSegments } from '$lib/analytics';
+	import type { Analytics } from '#lib/api/types.ts';
+	import { donutSegments } from '#lib/analytics.ts';
 
 	let { distribution, size = 168, stroke = 22 }: { distribution: Analytics['distribution']; size?: number; stroke?: number } = $props();
 

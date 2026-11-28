@@ -1,4 +1,4 @@
-import type { HealthStatus, PublicRepo, ScorePoint } from '$lib/api/types';
+import type { HealthStatus, PublicRepo, ScorePoint } from '#lib/api/types.ts';
 
 export type StatusFilter = 'All' | HealthStatus;
 

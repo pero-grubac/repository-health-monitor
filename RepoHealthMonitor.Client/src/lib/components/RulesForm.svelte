@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SEVERITIES, sectionLabel, weightShares, type DraftErrors, type RuleDraft } from '$lib/rulesForm';
+	import { SEVERITIES, sectionLabel, weightShares, type DraftErrors, type RuleDraft } from '#lib/rulesForm.ts';
 	import Toggle from './Toggle.svelte';
 
 	interface Props {

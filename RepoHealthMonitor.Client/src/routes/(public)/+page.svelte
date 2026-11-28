@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Search } from 'lucide-svelte';
-	import { getPublicRepos } from '$lib/api/public';
-	import { formatRelative } from '$lib/format';
-	import { countByStatus, filterRepos, type StatusFilter } from '$lib/repos';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import RepoCard from '$lib/components/RepoCard.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
+	import { getPublicRepos } from '#lib/api/public.ts';
+	import { formatRelative } from '#lib/format.ts';
+	import { countByStatus, filterRepos, type StatusFilter } from '#lib/repos.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import RepoCard from '#lib/components/RepoCard.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
 
 	const query = createQuery(() => ({
 		queryKey: ['public', 'repos'],

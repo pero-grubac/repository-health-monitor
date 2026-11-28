@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { FixPreview } from '$lib/api/types';
+import type { FixPreview } from '#lib/api/types.ts';
 import { ACTION_LABEL, MAX_FILE, MAX_PR_BODY, MAX_PR_TITLE, committableFiles, copyOnlyFiles, editProblem, fileBoxLabel, initialEdit, isEdited, toRequest } from './fixes';
 
 const preview = (extra: Partial<FixPreview> = {}): FixPreview => ({

@@ -1,4 +1,4 @@
-import type { HealthStatus, ScanStatus, Severity } from '$lib/api/types';
+import type { HealthStatus, ScanStatus, Severity } from '#lib/api/types.ts';
 
 interface StatusMeta {
 	label: string;

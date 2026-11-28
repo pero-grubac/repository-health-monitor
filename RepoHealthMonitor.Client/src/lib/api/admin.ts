@@ -23,9 +23,9 @@ import type {
 	ScanRunDetail,
 	StartedScan
 } from './types';
-import { reportQuery } from '$lib/reports';
-import type { IssueFilters, IssueText } from '$lib/issues';
-import { issuesQueryString } from '$lib/issues';
+import { reportQuery } from '#lib/reports.ts';
+import type { IssueFilters, IssueText } from '#lib/issues.ts';
+import { issuesQueryString } from '#lib/issues.ts';
 
 export const getAdminRepos = (signal?: AbortSignal) =>
 	apiGet<AdminReposResponse>('/api/admin/repos', signal);

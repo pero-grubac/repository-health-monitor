@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
-	import { getScans } from '$lib/api/admin';
-	import type { ScorePoint } from '$lib/api/types';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import RunScanControl from '$lib/components/RunScanControl.svelte';
-	import ScanRunRow from '$lib/components/ScanRunRow.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
+	import { getScans } from '#lib/api/admin.ts';
+	import type { ScorePoint } from '#lib/api/types.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import RunScanControl from '#lib/components/RunScanControl.svelte';
+	import ScanRunRow from '#lib/components/ScanRunRow.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
 
 	const LIMIT = 30;
 

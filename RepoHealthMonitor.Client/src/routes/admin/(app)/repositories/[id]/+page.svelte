@@ -2,20 +2,20 @@
 	import { createQuery } from '@tanstack/svelte-query';
 	import { ArrowLeft, ExternalLink } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { getAdminRepo } from '$lib/api/admin';
-	import { VISIBILITY_META, visibilityLink, visibilityOf } from '$lib/adminRepos';
-	import { pointsLost } from '$lib/checks';
-	import { formatRelative, languageColor, safeExternalUrl } from '$lib/format';
-	import ChangeIndicator from '$lib/components/ChangeIndicator.svelte';
-	import CheckList from '$lib/components/CheckList.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import IssueList from '$lib/components/IssueList.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
-	import VisibilityBadge from '$lib/components/VisibilityBadge.svelte';
+	import { getAdminRepo } from '#lib/api/admin.ts';
+	import { VISIBILITY_META, visibilityLink, visibilityOf } from '#lib/adminRepos.ts';
+	import { pointsLost } from '#lib/checks.ts';
+	import { formatRelative, languageColor, safeExternalUrl } from '#lib/format.ts';
+	import ChangeIndicator from '#lib/components/ChangeIndicator.svelte';
+	import CheckList from '#lib/components/CheckList.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import IssueList from '#lib/components/IssueList.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatusBadge from '#lib/components/StatusBadge.svelte';
+	import VisibilityBadge from '#lib/components/VisibilityBadge.svelte';
 
 	const id = $derived(Number(page.params.id));
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { AdminRepo } from '$lib/api/types';
-	import { VISIBILITY_META, visibilityOf } from '$lib/adminRepos';
+	import type { AdminRepo } from '#lib/api/types.ts';
+	import { VISIBILITY_META, visibilityOf } from '#lib/adminRepos.ts';
 
 	let { repo }: { repo: Pick<AdminRepo, 'isPrivate' | 'isTracked' | 'isPublic' | 'isFriendVisible'> } = $props();
 

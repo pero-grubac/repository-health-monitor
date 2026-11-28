@@ -1,5 +1,5 @@
-import type { Passcode, PasscodeStatus } from '$lib/api/types';
-import { formatDateTime } from '$lib/format';
+import type { Passcode, PasscodeStatus } from '#lib/api/types.ts';
+import { formatDateTime } from '#lib/format.ts';
 
 export interface Lifetime {
 	hours: number;

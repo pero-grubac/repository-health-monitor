@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { LoaderCircle } from 'lucide-svelte';
-	import { getFixPreview } from '$lib/api/admin';
-	import type { AdminIssue } from '$lib/api/types';
+	import { getFixPreview } from '#lib/api/admin.ts';
+	import type { AdminIssue } from '#lib/api/types.ts';
 	import FixEditor from './FixEditor.svelte';
 
 	interface Props {

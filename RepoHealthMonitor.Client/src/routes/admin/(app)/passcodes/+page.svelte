@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Check, Copy, KeyRound } from 'lucide-svelte';
-	import { createPasscode, getPasscodes, revokePasscode } from '$lib/api/admin';
-	import type { CreatedPasscode } from '$lib/api/types';
-	import { copyText } from '$lib/clipboard';
-	import { formatDateTime, formatRelative } from '$lib/format';
+	import { createPasscode, getPasscodes, revokePasscode } from '#lib/api/admin.ts';
+	import type { CreatedPasscode } from '#lib/api/types.ts';
+	import { copyText } from '#lib/clipboard.ts';
+	import { formatDateTime, formatRelative } from '#lib/format.ts';
 	import {
 		DEFAULT_LIFETIME_HOURS,
 		LIFETIMES,
@@ -13,11 +13,11 @@
 		labelError,
 		shareMessage,
 		sortPasscodes
-	} from '$lib/passcodes';
-	import { queryClient } from '$lib/query';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
+	} from '#lib/passcodes.ts';
+	import { queryClient } from '#lib/query.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
 
 	const KEY = ['admin', 'passcodes'];
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Audience } from '$lib/api/types';
-	import { AUDIENCES, AUDIENCE_META } from '$lib/adminRepos';
+	import type { Audience } from '#lib/api/types.ts';
+	import { AUDIENCES, AUDIENCE_META } from '#lib/adminRepos.ts';
 
 	interface Props {
 		value: Audience;

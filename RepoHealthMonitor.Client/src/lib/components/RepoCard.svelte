@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { FriendRepo, PublicRepo } from '$lib/api/types';
-	import { formatRelative, languageColor } from '$lib/format';
+	import type { FriendRepo, PublicRepo } from '#lib/api/types.ts';
+	import { formatRelative, languageColor } from '#lib/format.ts';
 	import ScoreRing from './ScoreRing.svelte';
 	import StatusBadge from './StatusBadge.svelte';
 

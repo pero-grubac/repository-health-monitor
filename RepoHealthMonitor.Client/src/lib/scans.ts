@@ -1,4 +1,4 @@
-import type { ScanResultRow } from '$lib/api/types';
+import type { ScanResultRow } from '#lib/api/types.ts';
 
 /** A repository that moved, or had issues opened or closed, in this run. */
 export function isInteresting(result: ScanResultRow): boolean {

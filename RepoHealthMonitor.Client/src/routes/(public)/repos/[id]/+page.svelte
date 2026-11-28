@@ -2,15 +2,15 @@
 	import { createQuery } from '@tanstack/svelte-query';
 	import { ArrowLeft, ExternalLink, TrendingDown, TrendingUp } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { getPublicRepo } from '$lib/api/public';
-	import { formatRelative, languageColor, safeExternalUrl } from '$lib/format';
-	import { scoreChange } from '$lib/repos';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { getPublicRepo } from '#lib/api/public.ts';
+	import { formatRelative, languageColor, safeExternalUrl } from '#lib/format.ts';
+	import { scoreChange } from '#lib/repos.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatusBadge from '#lib/components/StatusBadge.svelte';
 
 	const id = $derived(Number(page.params.id));
 

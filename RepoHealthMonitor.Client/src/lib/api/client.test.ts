@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { shouldRetry } from '$lib/query';
+import { shouldRetry } from '#lib/query.ts';
 import { ApiError, apiGet, apiSend } from './client';
 
 function mockFetch(impl: () => Promise<Response>) {

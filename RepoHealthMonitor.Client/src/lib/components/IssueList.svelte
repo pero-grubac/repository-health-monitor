@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Issue } from '$lib/api/types';
-	import { formatRelative } from '$lib/format';
-	import { SEVERITY_META } from '$lib/status';
+	import type { Issue } from '#lib/api/types.ts';
+	import { formatRelative } from '#lib/format.ts';
+	import { SEVERITY_META } from '#lib/status.ts';
 
 	interface Props {
 		issues: Issue[];

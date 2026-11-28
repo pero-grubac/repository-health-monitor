@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CircleAlert, CircleCheck, CircleX } from 'lucide-svelte';
-	import type { Check } from '$lib/api/types';
-	import { checkState, sortChecks } from '$lib/checks';
-	import { SEVERITY_META } from '$lib/status';
+	import type { Check } from '#lib/api/types.ts';
+	import { checkState, sortChecks } from '#lib/checks.ts';
+	import { SEVERITY_META } from '#lib/status.ts';
 
 	let { checks }: { checks: Check[] } = $props();
 

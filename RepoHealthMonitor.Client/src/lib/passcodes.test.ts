@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Passcode, PasscodeStatus } from '$lib/api/types';
+import type { Passcode, PasscodeStatus } from '#lib/api/types.ts';
 import { LIFETIMES, labelError, shareMessage, sortPasscodes } from './passcodes';
 
 function passcode(label: string, status: PasscodeStatus, createdAt: string): Passcode {

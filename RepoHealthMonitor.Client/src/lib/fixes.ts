@@ -1,5 +1,5 @@
-import type { FixAction, FixFile, FixPreview } from '$lib/api/types';
-import type { OpenPullRequestRequest } from '$lib/api/admin';
+import type { FixAction, FixFile, FixPreview } from '#lib/api/types.ts';
+import type { OpenPullRequestRequest } from '#lib/api/admin.ts';
 
 /** The API enforces the same limits. */
 export const MAX_PR_TITLE = 256;

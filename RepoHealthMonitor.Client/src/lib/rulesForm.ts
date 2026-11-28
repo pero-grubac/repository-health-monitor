@@ -1,4 +1,4 @@
-import type { CheckInfo, RuleSet, Severity } from '$lib/api/types';
+import type { CheckInfo, RuleSet, Severity } from '#lib/api/types.ts';
 
 /** One row of the rules form: a check with the values the form shows, defaults filled in. */
 export interface CheckRow {

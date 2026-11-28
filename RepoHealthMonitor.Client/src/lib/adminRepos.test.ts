@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AdminRepo, HealthStatus } from '$lib/api/types';
+import type { AdminRepo, HealthStatus } from '#lib/api/types.ts';
 import {
 	applyVisibility,
 	audienceOf,

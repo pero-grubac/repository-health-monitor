@@ -3,19 +3,19 @@
 	import { ArrowLeft, ExternalLink, TrendingDown, TrendingUp } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ApiError } from '$lib/api/client';
-	import { getFriendRepo } from '$lib/api/friend';
-	import { pointsLost } from '$lib/checks';
-	import { formatRelative, languageColor, safeExternalUrl } from '$lib/format';
-	import { scoreChange } from '$lib/repos';
-	import CheckList from '$lib/components/CheckList.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import IssueList from '$lib/components/IssueList.svelte';
-	import ScoreChart from '$lib/components/ScoreChart.svelte';
-	import ScoreRing from '$lib/components/ScoreRing.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatusBadge from '$lib/components/StatusBadge.svelte';
+	import { ApiError } from '#lib/api/client.ts';
+	import { getFriendRepo } from '#lib/api/friend.ts';
+	import { pointsLost } from '#lib/checks.ts';
+	import { formatRelative, languageColor, safeExternalUrl } from '#lib/format.ts';
+	import { scoreChange } from '#lib/repos.ts';
+	import CheckList from '#lib/components/CheckList.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import IssueList from '#lib/components/IssueList.svelte';
+	import ScoreChart from '#lib/components/ScoreChart.svelte';
+	import ScoreRing from '#lib/components/ScoreRing.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatusBadge from '#lib/components/StatusBadge.svelte';
 
 	const id = $derived(Number(page.params.id));
 

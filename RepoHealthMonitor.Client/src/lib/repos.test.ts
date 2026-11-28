@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { HealthStatus, PublicRepo } from '$lib/api/types';
+import type { HealthStatus, PublicRepo } from '#lib/api/types.ts';
 import { countByStatus, filterRepos, scoreChange } from './repos';
 
 function repo(name: string, status: HealthStatus | null, extra: Partial<PublicRepo> = {}): PublicRepo {

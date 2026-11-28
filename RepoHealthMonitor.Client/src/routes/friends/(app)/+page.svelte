@@ -2,15 +2,15 @@
 	import { createQuery } from '@tanstack/svelte-query';
 	import { Search } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
-	import { ApiError } from '$lib/api/client';
-	import { getFriendRepos } from '$lib/api/friend';
-	import { formatRelative } from '$lib/format';
-	import { countByStatus, filterRepos, type StatusFilter } from '$lib/repos';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import RepoCard from '$lib/components/RepoCard.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
-	import StatTile from '$lib/components/StatTile.svelte';
+	import { ApiError } from '#lib/api/client.ts';
+	import { getFriendRepos } from '#lib/api/friend.ts';
+	import { formatRelative } from '#lib/format.ts';
+	import { countByStatus, filterRepos, type StatusFilter } from '#lib/repos.ts';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import RepoCard from '#lib/components/RepoCard.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
+	import StatTile from '#lib/components/StatTile.svelte';
 
 	let { data } = $props();
 

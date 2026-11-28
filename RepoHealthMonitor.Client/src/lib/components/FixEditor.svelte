@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Copy, ExternalLink, GitPullRequestDraft, LoaderCircle } from 'lucide-svelte';
-	import { openFixPullRequest } from '$lib/api/admin';
-	import type { AdminIssue, FixPreview } from '$lib/api/types';
-	import { copyText } from '$lib/clipboard';
-	import { ACTION_LABEL, MAX_FILE, MAX_PR_BODY, committableFiles, copyOnlyFiles, editProblem, fileBoxLabel, initialEdit, isEdited, toRequest } from '$lib/fixes';
-	import { asSentence, safeExternalUrl } from '$lib/format';
+	import { openFixPullRequest } from '#lib/api/admin.ts';
+	import type { AdminIssue, FixPreview } from '#lib/api/types.ts';
+	import { copyText } from '#lib/clipboard.ts';
+	import { ACTION_LABEL, MAX_FILE, MAX_PR_BODY, committableFiles, copyOnlyFiles, editProblem, fileBoxLabel, initialEdit, isEdited, toRequest } from '#lib/fixes.ts';
+	import { asSentence, safeExternalUrl } from '#lib/format.ts';
 
 	interface Props {
 		issue: AdminIssue;

@@ -1,5 +1,5 @@
-import type { Report, ReportKind, ReportRepo } from '$lib/api/types';
-import type { Visibility } from '$lib/adminRepos';
+import type { Report, ReportKind, ReportRepo } from '#lib/api/types.ts';
+import type { Visibility } from '#lib/adminRepos.ts';
 
 export const KINDS: { kind: ReportKind; label: string }[] = [
 	{ kind: 'Week', label: 'Weekly' },

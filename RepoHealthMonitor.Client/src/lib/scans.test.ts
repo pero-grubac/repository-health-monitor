@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ScanResultRow } from '$lib/api/types';
+import type { ScanResultRow } from '#lib/api/types.ts';
 import { isInteresting, sortResults, summarizeResults } from './scans';
 
 function row(name: string, extra: Partial<ScanResultRow> = {}): ScanResultRow {

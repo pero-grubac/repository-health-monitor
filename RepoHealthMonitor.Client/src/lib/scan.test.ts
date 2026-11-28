@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ApiError } from '$lib/api/client';
-import type { ScanRun, ScanStatus } from '$lib/api/types';
+import { ApiError } from '#lib/api/client.ts';
+import type { ScanRun, ScanStatus } from '#lib/api/types.ts';
 import { ScanRunner, type ScanApi } from './scan.svelte';
 
 function run(id: number, status: ScanStatus, scanned = 0, failed = 0, errorMessage: string | null = null): ScanRun {

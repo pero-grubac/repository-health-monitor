@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/svelte-query';
-import { ApiError } from '$lib/api/client';
+import { ApiError } from '#lib/api/client.ts';
 
 /** Retry flaky failures (network, 5xx) twice, but never a definite answer like 404. */
 export function shouldRetry(failureCount: number, error: unknown): boolean {

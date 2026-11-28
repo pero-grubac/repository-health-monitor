@@ -1,4 +1,4 @@
-import type { Analytics } from '$lib/api/types';
+import type { Analytics } from '#lib/api/types.ts';
 
 export interface Period {
 	days: number;

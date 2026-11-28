@@ -1,4 +1,4 @@
-import type { AdminIssue, IssueState, Severity } from '$lib/api/types';
+import type { AdminIssue, IssueState, Severity } from '#lib/api/types.ts';
 
 export interface IssueFilters {
 	state: IssueState;

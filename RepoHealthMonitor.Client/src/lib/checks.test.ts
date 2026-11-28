@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Check, Severity } from '$lib/api/types';
+import type { Check, Severity } from '#lib/api/types.ts';
 import { checkState, pointsLost, sortChecks } from './checks';
 
 function check(key: string, score: number, max: number, severity: Severity = 'Warning', passed = score === max): Check {

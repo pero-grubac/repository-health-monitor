@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { HealthStatus } from '$lib/api/types';
-	import { NEUTRAL_COLOR, STATUS_META } from '$lib/status';
+	import type { HealthStatus } from '#lib/api/types.ts';
+	import { NEUTRAL_COLOR, STATUS_META } from '#lib/status.ts';
 
 	interface Props {
 		score: number | null;

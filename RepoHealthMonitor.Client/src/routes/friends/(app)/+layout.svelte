@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Activity, LogOut } from 'lucide-svelte';
-	import { logout } from '$lib/api/auth';
-	import { formatRelative } from '$lib/format';
-	import { queryClient } from '$lib/query';
+	import { logout } from '#lib/api/auth.ts';
+	import { formatRelative } from '#lib/format.ts';
+	import { queryClient } from '#lib/query.ts';
 
 	let { data, children } = $props();
 

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { CheckInfo, RuleSet } from '$lib/api/types';
-	import { hasErrors, isDirty, toDraft, toRuleSet, validateDraft, type RuleDraft } from '$lib/rulesForm';
+	import type { CheckInfo, RuleSet } from '#lib/api/types.ts';
+	import { hasErrors, isDirty, toDraft, toRuleSet, validateDraft, type RuleDraft } from '#lib/rulesForm.ts';
 	import RulesForm from './RulesForm.svelte';
 
 	interface Props {

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { createQuery } from '@tanstack/svelte-query';
 	import { page } from '$app/state';
-	import { getAdminRepos, getChecks, getRepoRules, getRules, resetRepoRules, saveRepoRules, saveRules } from '$lib/api/admin';
-	import type { RuleSet } from '$lib/api/types';
-	import { asSentence } from '$lib/format';
-	import { queryClient } from '$lib/query';
-	import ErrorState from '$lib/components/ErrorState.svelte';
-	import RulesEditor from '$lib/components/RulesEditor.svelte';
-	import RunScanControl from '$lib/components/RunScanControl.svelte';
-	import Skeleton from '$lib/components/Skeleton.svelte';
+	import { getAdminRepos, getChecks, getRepoRules, getRules, resetRepoRules, saveRepoRules, saveRules } from '#lib/api/admin.ts';
+	import type { RuleSet } from '#lib/api/types.ts';
+	import { asSentence } from '#lib/format.ts';
+	import { queryClient } from '#lib/query.ts';
+	import ErrorState from '#lib/components/ErrorState.svelte';
+	import RulesEditor from '#lib/components/RulesEditor.svelte';
+	import RunScanControl from '#lib/components/RunScanControl.svelte';
+	import Skeleton from '#lib/components/Skeleton.svelte';
 
 	/** 'global' edits the rules every repository follows; a number edits that repository's own rules. */
 	const startRepo = Number(page.url.searchParams.get('repo'));

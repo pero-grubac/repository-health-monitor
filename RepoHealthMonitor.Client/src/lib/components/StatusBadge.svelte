@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { HealthStatus } from '$lib/api/types';
-	import { STATUS_META } from '$lib/status';
+	import type { HealthStatus } from '#lib/api/types.ts';
+	import { STATUS_META } from '#lib/status.ts';
 
 	let { status }: { status: HealthStatus | null } = $props();
 
