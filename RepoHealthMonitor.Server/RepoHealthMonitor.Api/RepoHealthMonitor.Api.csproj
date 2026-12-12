@@ -22,4 +22,10 @@
     <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Pinned past GHSA-jhxf-6qff-p2jg (CVE-2026-128145, fixed in 10.0.16). It comes in through JwtBearer's
+         Microsoft.IdentityModel.Tokens, whose releases up to 8.25.0 still ask for 10.0.2. Remove once they ask for 10.0.16 or later. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+
 </Project>
