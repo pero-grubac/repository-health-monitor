@@ -24,17 +24,23 @@ export const RETRY_DELAY_MS = 2_000;
 export type WakePhase = 'checking' | 'waking' | 'slow' | 'ready';
 
 /**
- * Proxies in front of a sleeping or starting API answer 502, 503 or 504. Anything else came from the API itself, so it
- * is awake: even an error is the app's to show (the API sends 502 on purpose only from GitHub actions, never from here).
+ * Whether a response came from the hosting in front of a sleeping or starting API rather than from the API itself.
+ * Proxies answer 502, 503 or 504 with an HTML or text page; a holding page can even be a 200. The API always answers
+ * in JSON: its own errors are ProblemDetails, including the 502 it sends on purpose when GitHub refuses something, and
+ * those are the app's to show, not a reason to wait.
  */
+export function isWakingResponse(response: Response): boolean {
+	const json = (response.headers.get('content-type') ?? '').includes('json');
+	if (isWakingStatus(response.status)) return !json;
+	return response.ok && response.status !== 204 && !json;
+}
+
+/** The statuses a proxy uses while the API behind it is asleep or starting. */
 export function isWakingStatus(status: number): boolean {
 	return status === 502 || status === 503 || status === 504;
 }
 
-/**
- * One request. A network error or timeout means still waking. So does a successful answer that is not JSON: that is a
- * holding page from the hosting, not the API, which always answers this path with JSON.
- */
+/** One request. A network error or timeout means still waking, and so does a response that is not the API's own. */
 export async function probeOnce(fetchFn: typeof fetch, timeoutMs: number): Promise<'ready' | 'waking'> {
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -44,9 +50,7 @@ export async function probeOnce(fetchFn: typeof fetch, timeoutMs: number): Promi
 			cache: 'no-store',
 			signal: controller.signal
 		});
-		if (isWakingStatus(response.status)) return 'waking';
-		if (response.ok && !(response.headers.get('content-type') ?? '').includes('json')) return 'waking';
-		return 'ready';
+		return isWakingResponse(response) ? 'waking' : 'ready';
 	} catch {
 		return 'waking';
 	} finally {

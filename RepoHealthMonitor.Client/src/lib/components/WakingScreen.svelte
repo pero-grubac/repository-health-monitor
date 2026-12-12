@@ -9,7 +9,8 @@
 	let { slow, onretry }: Props = $props();
 </script>
 
-<main class="flex min-h-screen flex-col items-center justify-center bg-bg px-4 text-center text-fg">
+<!-- Fixed, so that later on it covers the page that is already there instead of landing below it. -->
+<main class="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-y-auto bg-bg px-4 py-8 text-center text-fg">
 	<div class="flex items-center gap-3">
 		<span class="flex size-10 items-center justify-center rounded-lg bg-accent text-black">
 			<Activity class="size-5" strokeWidth={3} aria-hidden="true" />

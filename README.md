@@ -161,7 +161,7 @@ Everything runs on free tiers:
 
 The browser only ever talks to the Vercel site: Vercel forwards `/api/*` to Render, so there is no CORS and the session cookie stays first-party.
 
-The free Render service sleeps after 15 minutes without traffic, and the first visit after that waits up to a minute while it starts again. Before the web app renders anything, it asks `/api/auth/me` until the API answers (502, 503, 504 and network errors mean "still waking") and, if that takes longer than 700 ms, shows a *Waking up the server* screen. After 2 minutes it says it is taking longer than usual and offers Retry.
+The free Render service sleeps after 15 minutes without traffic, and the first visit after that waits up to a minute while it starts again. Before the web app renders anything, it asks `/api/auth/me` until the API answers (502, 503, 504 and network errors mean "still waking") and, if that takes longer than 700 ms, shows a *Waking up the server* screen. After 2 minutes it says it is taking longer than usual and offers Retry. The same happens when a tab stays open while the API goes back to sleep: a read that gets a proxy answer instead of the API's waits behind that screen and is sent again, so a session check never reads as signed out. Changes (POST, PUT, DELETE) are never sent twice.
 
 A sleeping API also misses the weekly scan (Monday 08:00 UTC). It runs it as soon as it wakes, and so that this happens even in a week without visitors, a GitHub Actions workflow requests `/api/auth/me` through the site every Monday at 08:30 UTC.
 

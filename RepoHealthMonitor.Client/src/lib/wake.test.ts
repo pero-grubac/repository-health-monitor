@@ -5,6 +5,7 @@ import {
 	SHOW_AFTER_MS,
 	SLOW_AFTER_MS,
 	WAKE_PROBE_PATH,
+	isWakingResponse,
 	isWakingStatus,
 	probeOnce,
 	wakeServer,
@@ -43,6 +44,31 @@ describe('isWakingStatus', () => {
 	it('treats only the proxy answers 502, 503 and 504 as still waking', () => {
 		expect([502, 503, 504].map(isWakingStatus)).toEqual([true, true, true]);
 		expect([200, 204, 401, 404, 429, 500].map(isWakingStatus)).toEqual([false, false, false, false, false, false]);
+	});
+});
+
+describe('isWakingResponse', () => {
+	const html = (code: number) => new Response('<html></html>', { status: code, headers: { 'content-type': 'text/html' } });
+	const problem = (code: number) =>
+		new Response('{}', { status: code, headers: { 'content-type': 'application/problem+json' } });
+
+	it('is a proxy answer: 502, 503 or 504 that is not JSON', () => {
+		expect([502, 503, 504].map((c) => isWakingResponse(html(c)))).toEqual([true, true, true]);
+		expect(isWakingResponse(status(503))).toBe(true);
+	});
+
+	it('is a holding page: a 200 that is not JSON', () => {
+		expect(isWakingResponse(html(200))).toBe(true);
+	});
+
+	it("is never the API's own answer, which is always JSON, including its deliberate 502", () => {
+		expect([502, 503, 504].map((c) => isWakingResponse(problem(c)))).toEqual([false, false, false]);
+		expect(isWakingResponse(awake())).toBe(false);
+	});
+
+	it('is never an empty 204 or another error', () => {
+		expect(isWakingResponse(status(204))).toBe(false);
+		expect([401, 404, 429, 500].map((c) => isWakingResponse(status(c)))).toEqual([false, false, false, false]);
 	});
 });
 
