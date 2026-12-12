@@ -1,0 +1,22 @@
+name: Weekly wake
+
+# The free Render service sleeps when nobody visits, so it can miss the weekly scan (Monday 08:00 UTC). Waking it after that
+# slot makes it run the missed scan at start-up. The request goes through the public site's /api path, the same way a visitor
+# reaches the API: the site's own pages are static on Vercel and would not wake anything.
+on:
+  schedule:
+    - cron: '30 8 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # 502/503/504 while Render starts the service count as errors, and curl tries again.
+      - run: >-
+          curl --fail --silent --show-error --output /dev/null --write-out '%{http_code}\n'
+          --max-time 90 --retry 3 --retry-delay 10 --retry-all-errors
+          https://repository-health-monitor.vercel.app/api/auth/me

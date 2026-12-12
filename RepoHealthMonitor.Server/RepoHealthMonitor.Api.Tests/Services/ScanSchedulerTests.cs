@@ -39,6 +39,51 @@ public class ScanSchedulerTests : IDisposable
         Assert.Equal(Utc(expMonth, expDay, expHour), next);
     }
 
+    [Theory]
+    // Wednesday June 3 -> Monday June 1.
+    [InlineData(6, 3, 10, 0, 6, 1)]
+    // Monday before the slot -> the Monday before.
+    [InlineData(6, 8, 7, 59, 6, 1)]
+    // Exactly at the slot -> that slot.
+    [InlineData(6, 8, 8, 0, 6, 8)]
+    public void PreviousRun_IsTheLatestWeeklySlotAtOrBeforeNow(int month, int day, int hour, int minute, int expMonth, int expDay)
+    {
+        var previous = ScanScheduler.PreviousRun(Utc(month, day, hour, minute), DayOfWeek.Monday, 8);
+
+        Assert.Equal(Utc(expMonth, expDay, 8), previous);
+    }
+
+    [Fact]
+    public async Task Startup_ScansWhenTheLastGoodScanFinishedBeforeTheLatestSlot()
+    {
+        // Now is Wednesday June 3; the scan finished on Saturday, before Monday's slot, which was missed.
+        await AddCompletedRun(daysAgo: 4);
+
+        await _h.CreateScheduler(new ScannerOptions { StaleAfterDays = 7 }).StartupAsync();
+        await _h.Coordinator.WaitUntilIdleAsync();
+
+        Assert.Equal(2, await _h.WithDbAsync(db => db.ScanRuns.CountAsync()));
+    }
+
+    [Fact]
+    public async Task Startup_ScansWhenWokenAtTheSameTimeEveryWeek()
+    {
+        // Woken just after the slot each week: last week's catch-up finished a few minutes after last week's wake, so it is
+        // under 7 days old now. It still has to run, or a weekly wake would scan only every other week.
+        _h.Clock.Now = Utc(6, 8, 8, 20);
+        await _h.WithDbAsync(async db =>
+        {
+            db.ScanRuns.Add(new ScanRun { Status = ScanStatus.Completed, StartedAt = Utc(6, 1, 8, 22), FinishedAt = Utc(6, 1, 8, 25) });
+            await db.SaveChangesAsync();
+            return 0;
+        });
+
+        await _h.CreateScheduler(new ScannerOptions { StaleAfterDays = 7 }).StartupAsync();
+        await _h.Coordinator.WaitUntilIdleAsync();
+
+        Assert.Equal(2, await _h.WithDbAsync(db => db.ScanRuns.CountAsync()));
+    }
+
     [Fact]
     public async Task Startup_ScansWhenNothingHasEverCompleted()
     {

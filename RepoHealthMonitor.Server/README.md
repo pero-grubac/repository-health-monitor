@@ -192,7 +192,7 @@ Scans run in the background, one at a time. `POST /api/admin/scans` returns `202
 |---------|---------|---------|
 | `Scanner:Enabled` | `true` | Master switch for the scheduler (manual scans still work) |
 | `Scanner:WeeklyDay` / `WeeklyHourUtc` | `Monday` / `8` | Weekly scheduled scan |
-| `Scanner:CatchUpOnStartup` | `true` (off in Development) | Scan at start-up if no scan completed in the last `StaleAfterDays` |
+| `Scanner:CatchUpOnStartup` | `true` (off in Development) | Scan at start-up if no scan completed since the last weekly slot, or in the last `StaleAfterDays` |
 | `Scanner:StaleAfterDays` | `7` | Age after which the data counts as stale |
 | `Scanner:SyncEveryMinutes` | `60` | Privacy check between scans, `0` turns it off |
 
@@ -264,7 +264,7 @@ Good to know:
 
 - **Use Neon's direct connection string**, not the `-pooler` one. Migrations need a normal session, and the API keeps only a few connections open.
 - **On the very first start**, against an empty database, EF Core logs two `Failed executing DbCommand` errors for `__EFMigrationsHistory` before creating it. That is expected and happens only once.
-- **The health check** (`/health`) answers without touching the database, so an uptime monitor keeps the API awake without waking Neon.
+- **The health check** (`/health`) answers without touching the database, so Render's checks never wake Neon. It is outside `/api`, so Vercel does not forward it: the web app's waking screen asks `/api/auth/me` instead.
 - **A failed start** (missing setting, failed migration) stops the new version, and Render keeps the previous one running.
 - **Invariant globalization** is on in the project, because the chiseled image has no ICU. Tests run the same way, so nothing culture-specific can work locally and fail in production.
 

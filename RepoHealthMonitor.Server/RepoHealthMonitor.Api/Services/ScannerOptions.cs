@@ -12,8 +12,8 @@ public class ScannerOptions
     public int WeeklyHourUtc { get; set; } = 8;
 
     /// <summary>
-    /// At startup, scan right away when no scan completed in the last <see cref="StaleAfterDays"/> days.
-    /// Covers a server that was down or asleep at the scheduled time.
+    /// At startup, scan right away when no scan completed since the last weekly slot, or in the last <see cref="StaleAfterDays"/>
+    /// days. Covers a server that was down or asleep at the scheduled time.
     /// </summary>
     public bool CatchUpOnStartup { get; set; } = true;
     public int StaleAfterDays { get; set; } = 7;

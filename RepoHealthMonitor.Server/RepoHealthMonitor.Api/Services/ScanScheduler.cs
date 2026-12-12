@@ -61,7 +61,7 @@ public class ScanScheduler(
 
         if (Options.CatchUpOnStartup && await IsStaleAsync(ct))
         {
-            log.LogInformation("No scan completed in the last {Days} days, scanning now", Options.StaleAfterDays);
+            log.LogInformation("No scan completed since the last weekly slot or in the last {Days} days, scanning now", Options.StaleAfterDays);
             await TryStartScheduledAsync(ct);
         }
     }
@@ -75,7 +75,12 @@ public class ScanScheduler(
             .Where(r => r.Status == ScanStatus.Completed)
             .MaxAsync(r => r.FinishedAt, ct);
 
-        return lastCompleted is null || clock.GetUtcNow() - lastCompleted > TimeSpan.FromDays(Options.StaleAfterDays);
+        // The weekly slot counts on its own: a host that sleeps between visits is often woken at about the same time each
+        // week, and then last week's scan, which finished a few minutes after that wake, is always just under 7 days old.
+        var now = clock.GetUtcNow();
+        return lastCompleted is null
+            || lastCompleted < PreviousRun(now, Options.WeeklyDay, Options.WeeklyHourUtc)
+            || now - lastCompleted > TimeSpan.FromDays(Options.StaleAfterDays);
     }
 
     private async Task TryStartScheduledAsync(CancellationToken ct)
@@ -91,6 +96,10 @@ public class ScanScheduler(
             log.LogError(ex, "Could not start the scheduled scan");
         }
     }
+
+    /// <summary>The latest occurrence of <paramref name="day"/> at <paramref name="hourUtc"/> at or before <paramref name="now"/>.</summary>
+    public static DateTimeOffset PreviousRun(DateTimeOffset now, DayOfWeek day, int hourUtc) =>
+        NextRun(now, day, hourUtc).AddDays(-7);
 
     /// <summary>The next occurrence of <paramref name="day"/> at <paramref name="hourUtc"/> strictly after <paramref name="now"/>.</summary>
     public static DateTimeOffset NextRun(DateTimeOffset now, DayOfWeek day, int hourUtc)
