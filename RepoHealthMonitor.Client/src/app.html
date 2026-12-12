@@ -4,6 +4,45 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<!--
+			Link previews. They are written here, in the one static page every route is served from, because the sites that build
+			previews do not run JavaScript, so tags added by a page's <svelte:head> never reach them. Every URL is absolute: a
+			preview is built far from this site, where a relative URL means nothing. scripts/check-link-preview.js checks them,
+			and the image, on every build.
+		-->
+		<meta
+			name="description"
+			content="Automated health scores for the public repositories of pero-grubac: README, license, tests, CI/CD and activity."
+		/>
+		<link rel="canonical" href="https://repository-health-monitor.vercel.app/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="RepoHealth" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content="https://repository-health-monitor.vercel.app/" />
+		<meta property="og:title" content="RepoHealth · Repository health, scanned weekly" />
+		<meta
+			property="og:description"
+			content="Weekly 0–100 health scores for every public repository of pero-grubac: README, license, tests, CI/CD and recent commits, with trends over time."
+		/>
+		<meta property="og:image" content="https://repository-health-monitor.vercel.app/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="RepoHealth: repository health scores from 0 to 100, scanned weekly, with score trends"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="RepoHealth · Repository health, scanned weekly" />
+		<meta
+			name="twitter:description"
+			content="Weekly 0–100 health scores for every public repository of pero-grubac: README, license, tests, CI/CD and recent commits, with trends over time."
+		/>
+		<meta name="twitter:image" content="https://repository-health-monitor.vercel.app/og-image.png" />
+		<meta
+			name="twitter:image:alt"
+			content="RepoHealth: repository health scores from 0 to 100, scanned weekly, with score trends"
+		/>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
