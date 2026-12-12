@@ -157,10 +157,13 @@ Everything runs on free tiers:
 | Web app | Vercel | [`RepoHealthMonitor.Client/vercel.json`](RepoHealthMonitor.Client/vercel.json) |
 | API | Render (Docker) | [`render.yaml`](render.yaml) + [`RepoHealthMonitor.Server/Dockerfile`](RepoHealthMonitor.Server/Dockerfile) |
 | Database | Neon (PostgreSQL) | Connection string in Render |
+| Weekly wake | GitHub Actions | [`weekly-wake.yml`](.github/workflows/weekly-wake.yml) wakes the API after the Monday scan slot |
 
 The browser only ever talks to the Vercel site: Vercel forwards `/api/*` to Render, so there is no CORS and the session cookie stays first-party.
 
 The free Render service sleeps after 15 minutes without traffic, and the first visit after that waits up to a minute while it starts again. Before the web app renders anything, it asks `/api/auth/me` until the API answers (502, 503, 504 and network errors mean "still waking") and, if that takes longer than 700 ms, shows a *Waking up the server* screen. After 2 minutes it says it is taking longer than usual and offers Retry.
+
+A sleeping API also misses the weekly scan (Monday 08:00 UTC). It runs it as soon as it wakes, and so that this happens even in a week without visitors, a GitHub Actions workflow requests `/api/auth/me` through the site every Monday at 08:30 UTC.
 
 ### Steps
 
@@ -201,6 +204,7 @@ flowchart LR
     end
     DB[(PostgreSQL<br/>Neon)]
     GH[GitHub API]
+    GA[GitHub Actions<br/>weekly wake]
 
     GUEST --> WEB
     FRIEND --> WEB
@@ -210,6 +214,7 @@ flowchart LR
     JOBS --> DB
     JOBS -- "read (scan token)" --> GH
     API -. "issues · draft PRs<br/>(separate tokens)" .-> GH
+    GA -. "Mondays 08:30 UTC" .-> WEB
 ```
 
 ### How a scan works
