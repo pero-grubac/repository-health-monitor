@@ -87,7 +87,7 @@ The app is on http://localhost:5173. The dev server forwards `/api` to `http://l
 ```bash
 npm run check   # svelte-check and TypeScript
 npm test        # Vitest
-npm run build   # production build into build/
+npm run build   # production build into build/, then scripts/check-link-preview.js checks the link preview tags and og-image.png
 npm run preview # serve the build, with the same /api forwarding
 ```
 

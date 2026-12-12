@@ -34,10 +34,7 @@
 
 <svelte:head>
 	<title>RepoHealth · Repository health, scanned weekly</title>
-	<meta
-		name="description"
-		content="Automated health scores for the public repositories of pero-grubac: README, license, tests, CI/CD and activity."
-	/>
+	<!-- The description is in app.html, with the link preview tags, so it is there before any script runs. -->
 </svelte:head>
 
 <main>
