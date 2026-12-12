@@ -192,7 +192,7 @@ Scans run in the background, one at a time. `POST /api/admin/scans` returns `202
 |---------|---------|---------|
 | `Scanner:Enabled` | `true` | Master switch for the scheduler (manual scans still work) |
 | `Scanner:WeeklyDay` / `WeeklyHourUtc` | `Monday` / `8` | Weekly scheduled scan |
-| `Scanner:CatchUpOnStartup` | `true` (off in Development) | Scan at start-up if no scan completed in the last `StaleAfterDays` |
+| `Scanner:CatchUpOnStartup` | `true` (off in Development) | Scan at start-up if no scan completed since the last weekly slot, or in the last `StaleAfterDays` |
 | `Scanner:StaleAfterDays` | `7` | Age after which the data counts as stale |
 | `Scanner:SyncEveryMinutes` | `60` | Privacy check between scans, `0` turns it off |
 
